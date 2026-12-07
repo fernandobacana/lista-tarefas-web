@@ -1,0 +1,350 @@
+/* ===== cores ===== */
+:root {
+    --papel: #f1f4ef;        /* fundo verde-acinzentado bem claro */
+    --folha: #fbfcfa;        /* área do formulário */
+    --tinta: #1e3329;        /* texto */
+    --lapis: #5e6e64;        /* texto secundário */
+    --linha: #d3dbd2;
+    --marca-texto: #f3d23c;  /* destaque de "hoje", como caneta marca-texto */
+    --atraso: #b4372b;
+    --verde: #2f6b4f;        /* botões e barras */
+
+    --fonte: "Familjen Grotesk", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--fonte);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+button, input, select { font: inherit; color: inherit; }
+
+:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 2px;
+}
+
+.visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.pagina {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+/* ===== cabeçalho ===== */
+.cabecalho {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 8vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+.resumo {
+    margin: 0;
+    color: var(--lapis);
+}
+
+/* ===== formulário ===== */
+.nova {
+    display: grid;
+    grid-template-columns: 1fr 11rem auto;   /* tarefa ocupa a linha de cima inteira */
+    gap: 0.75rem;
+    align-items: end;
+    padding: 1rem;
+    background: var(--folha);
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+}
+
+.campo { display: grid; gap: 0.25rem; }
+.campo-titulo { grid-column: 1 / -1; }
+
+.campo span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--lapis);
+}
+
+.campo input {
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    background: white;
+}
+
+.botao {
+    padding: 0.6rem 1.1rem;
+    border: 0;
+    border-radius: 6px;
+    background: var(--verde);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.botao:hover { background: #24553e; }
+
+.erro {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--atraso);
+    font-size: 0.9rem;
+}
+
+.erro:empty { display: none; }
+
+/* ===== faixa dos próximos 14 dias ===== */
+.faixa { margin: 2rem 0 1.5rem; }
+
+.faixa-titulo {
+    margin: 0 0 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--lapis);
+}
+
+.dias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 4px;
+}
+
+.dia {
+    width: 100%;
+    display: grid;
+    grid-template-rows: auto auto 3.2rem auto;
+    justify-items: center;
+    gap: 0.15rem;
+    padding: 0.4rem 0 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+
+.dia:hover { background: var(--folha); border-color: var(--linha); }
+.dia[aria-pressed="true"] { background: var(--folha); border-color: var(--verde); }
+
+.dia-semana { font-size: 0.75rem; color: var(--lapis); }
+.dia-numero { font-weight: 600; }
+
+/* "hoje" grifado com marca-texto */
+.dia-hoje .dia-numero {
+    padding: 0 0.3rem;
+    background: linear-gradient(transparent 15%, var(--marca-texto) 15%, var(--marca-texto) 85%, transparent 85%);
+}
+
+.dia-barra {
+    align-self: end;
+    width: 60%;
+    max-width: 1.4rem;
+    height: calc(var(--carga) * 100%);
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: var(--verde);
+}
+
+.dia-total {
+    font-size: 0.8rem;
+    color: var(--lapis);
+    min-height: 1.2em;
+}
+
+/* ===== filtros ===== */
+.filtros {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.situacao { display: flex; gap: 0.25rem; }
+
+.situacao button {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: none;
+    cursor: pointer;
+}
+
+.situacao button[aria-pressed="true"] {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: var(--papel);
+}
+
+.filtro-materia select {
+    padding: 0.35rem 0.6rem;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    background: white;
+}
+
+.filtro-dia { margin: 0.5rem 0; color: var(--lapis); }
+
+.link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--verde);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+}
+
+/* ===== lista ===== */
+.grupo { margin-top: 1.75rem; }
+
+.grupo h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.qtd {
+    font-weight: 500;
+    color: var(--lapis);
+    margin-left: 0.25rem;
+}
+
+.grupo-atrasadas h2 { color: var(--atraso); }
+
+.grupo-hoje h2 {
+    display: inline-block;
+    padding: 0 0.35rem;
+    margin-left: -0.35rem;
+    background: linear-gradient(transparent 20%, var(--marca-texto) 20%, var(--marca-texto) 88%, transparent 88%);
+}
+
+.grupo ul { list-style: none; margin: 0; padding: 0; }
+
+.tarefa {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+.marcar {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+}
+
+.marcar input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.2rem;
+    accent-color: var(--verde);
+    flex-shrink: 0;
+}
+
+.info {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--lapis);
+    white-space: nowrap;
+}
+
+.materia {
+    padding: 0.05rem 0.5rem;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background: var(--folha);
+}
+
+.atrasada .prazo { color: var(--atraso); font-weight: 600; }
+/* ícone junto da cor, pra quem não distingue vermelho */
+.atrasada .prazo::before { content: "⚠ "; }
+
+.feita .titulo { color: var(--lapis); text-decoration: line-through; }
+
+.apagar {
+    padding: 0.2rem 0.4rem;
+    border: 0;
+    background: none;
+    color: var(--lapis);
+    font-size: 0.85rem;
+    cursor: pointer;
+    opacity: 0.6;
+}
+
+.tarefa:hover .apagar,
+.apagar:focus-visible { opacity: 1; }
+.apagar:hover { color: var(--atraso); }
+
+.vazio {
+    margin-top: 2rem;
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--lapis);
+    border: 1px dashed var(--linha);
+    border-radius: 10px;
+}
+
+.vazio p { margin: 0 0 0.5rem; }
+
+.rodape {
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--lapis);
+}
+
+.rodape p { margin: 0.25rem 0; }
+.rodape a { color: var(--verde); }
+
+/* ===== celular ===== */
+@media (max-width: 640px) {
+    .nova { grid-template-columns: 1fr 1fr; }
+    .botao { grid-column: 1 / -1; }
+
+    /* 14 dias não cabem lado a lado: rola de lado */
+    .dias {
+        grid-template-columns: repeat(14, 2.6rem);
+        overflow-x: auto;
+        padding-bottom: 0.25rem;
+    }
+
+    .tarefa { grid-template-columns: 1fr auto; }
+    .info { grid-column: 1; grid-row: 2; padding-left: 1.7rem; white-space: normal; flex-wrap: wrap; }
+    .apagar { grid-row: 1 / span 2; grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .dia-barra { transition: height 0.25s ease; }
+}
